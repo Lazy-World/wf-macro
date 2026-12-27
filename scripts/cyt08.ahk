@@ -37,12 +37,12 @@ key_size := status.measure("key")
 value_x := 6 + key_size[1] + 6
 
 ; Smart mode shows the ammo element as an icon in the value slot
-if SmartMode
+if SmartMode {
     status.new_picture("element", Cyte.icons[AmmoElement], "x" value_x " y0 w" key_size[2] " h" key_size[2])
     if AutoScan
         status.new_text("scan", "Auto", "accent", "left x" (value_x + key_size[2] + 6) " ym")
-else
-    status.new_text("value", "", "accent", "left x" value_x " yp")
+} else
+    status.new_text("value", "manul", "accent", "left x" value_x " yp")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;               Hotkeys               ;;
@@ -73,7 +73,7 @@ StartStop:
         Wait(50)
     }
 
-    status.edit_text("value", "")
+    status.edit_text("value", "manul")
 return
 
 ; One smart mode tick, only in the game window: ability 2 when the ammo

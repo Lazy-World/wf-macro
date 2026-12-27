@@ -4,7 +4,7 @@ StartStopKey = LButton ; Ability 2 spam
 
 ; @Tooltip Умный режим: 2-я способность по иконке элемента у счётчика патронов и спам 4-й. Выключен - 2-я способность по таймеру
 ; @Boolean
-SmartMode := true  ; Smart mode
+SmartMode := false ; Smart mode
 
 ; @If SmartMode
 ; @Tooltip Автоопределение элемента патронов: раз в секунду текущий элемент выбирается по иконке у счётчика
@@ -14,7 +14,7 @@ AutoScan := true  ; Auto scan element
 ; @If !SmartMode
 ; @Tooltip Интервал между повторными применениями 2-й способности, пока клавиша зажата (в миллисекундах)
 ; @Value
-AbilityInterval := 800  ; Ability 2 interval, ms
+AbilityInterval := 1400 ; Ability 2 interval, ms
 
 ; @If SmartMode
 ; @Tooltip Элемент патронов от 2-й способности: пока клавиша зажата и иконка элемента пропала в точке патронов, 2-я применяется снова

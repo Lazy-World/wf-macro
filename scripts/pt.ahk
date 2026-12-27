@@ -5,13 +5,13 @@
 #include %A_ScriptDir%\cfg\cfg_%A_Scriptname%
 #include %A_ScriptDir%\..\lib\macro.ahk
 
-sleepTime := 2000 / fps
+sleepTime := 2000 / fps + 15
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;                 UI                  ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 status.new_text("key", "PT:", "main", "left x6 ym")
-status.new_text("value", "", "accent", "left x" (6 + status.measure("key")[1] + 6) " yp")
+status.new_text("value", "stay", "accent", "left x" (6 + status.measure("key")[1] + 6) " yp")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;               Hotkeys               ;;
@@ -25,14 +25,18 @@ return
 StartStop:
     status.edit_text("value", "PEPE")
 
-    While GetKeyState(StartStopKey, "P") {
-        SendKey(shootKey, "Down")
-        Wait(550)
-        SendKey(shootKey, "Up")
+    
+    ; While GetKeyState(StartStopKey, "P") {
+    ;     SendKey(shootKey, "Down")
+    ;     Wait(500)
 
-        Wait(sleepTime)
+    ;     SendKey(shootKey, "Up")
+    ;     Wait(100)
+
         Gosub, ZawThrow
-    }
+        Wait(200)
+        SendKey(shootKey)
+    ; }
 
     status.edit_text("value", "")
 return
@@ -40,12 +44,15 @@ return
 ZawThrow:
     SendKey(jumpKey)
     Wait(sleepTime)
-    SendKey(jumpKey)
-    Wait(sleepTime)
+
     SendKey(aimKey, "Down")
     Wait(sleepTime)
+
+    SendKey(jumpKey)
+    Wait(sleepTime)
+
     SendKey(meleeKey)
     Wait(sleepTime)
+
     SendKey(aimKey, "Up")
-    Wait(sleepTime)
 return
